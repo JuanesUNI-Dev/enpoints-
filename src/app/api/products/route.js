@@ -1,15 +1,14 @@
 // app/api/products/route.js
 
 import { NextResponse } from 'next/server';
-import { query } from '../../../lib/db'; // ⚠️ Ajusta esta ruta si es necesario
-
+import pool from '@/lib/db';
 // ----------------------------------------------------------------------
 // 1. Listar productos (GET /api/products)
 // ----------------------------------------------------------------------
 export async function GET() {
   try {
     // Devuelve todos los productos ordenados por fecha de creación
-    const result = await query('SELECT * FROM products ORDER BY created_at DESC');
+    const result = await pool.query('SELECT * FROM products ORDER BY created_at DESC');
     
     // Retorna el listado (el array de filas) con estado 200
     return NextResponse.json(result.rows, { status: 200 });
@@ -45,7 +44,7 @@ export async function POST(request) {
         stock ? parseInt(stock) : 0
     ];
 
-    const result = await query(text, values);
+    const result = await pool.query(text, values);
     
     // Retorna el mensaje de confirmación con los datos creados (estado 201 Created)
     return NextResponse.json({ 
